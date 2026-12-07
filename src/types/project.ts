@@ -20,6 +20,7 @@ export interface ProjectItem {
   clientNameFa?: string;                     // Client name (omitted if confidential/internal)
   technologies?: string[];                   // e.g. ['Vue 3', 'Python', 'SQLite']
   externalUrl?: string;                      // Live public link (button hidden if absent)
+  externalUrlPending?: boolean;              // Built but not deployed yet: renders the live-site button disabled
   telegramUrl?: string;                      // Direct t.me bot link (button hidden if absent)
   caseStudyMarkdownFa?: string;              // Detailed writeup (fallback to summary if absent)
   keyHighlightsFa?: string[];                // Bulleted deliverables (rendered if present)

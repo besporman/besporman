@@ -26,7 +26,7 @@
           <div class="detail-badge-row">
             <span class="badge-category">{{ categoryLabel }}</span>
             <span v-if="project.completedYearFa" class="badge-year">سال {{ project.completedYearFa }}</span>
-            <span class="badge-status">تأییدشده و فعال</span>
+            <span class="badge-status">{{ statusLabel }}</span>
           </div>
 
           <h1 class="detail-title">{{ project.titleFa }}</h1>
@@ -44,7 +44,7 @@
           </div>
 
           <!-- Action Buttons -->
-          <div v-if="project.externalUrl || project.telegramUrl" class="detail-actions">
+          <div v-if="project.externalUrl || project.telegramUrl || project.externalUrlPending" class="detail-actions">
             <a
               v-if="project.externalUrl"
               :href="project.externalUrl"
@@ -55,6 +55,20 @@
               <span class="btn-text">{{ isGithubUrl(project.externalUrl) ? 'مشاهده سورس‌کد / ریپازیتوری' : 'مشاهده وب‌سایت زنده' }}</span>
               <AppButtonArrow direction="external" />
             </a>
+
+            <button
+              v-else-if="project.externalUrlPending"
+              type="button"
+              class="btn btn-primary"
+              disabled
+            >
+              <span class="btn-text">مشاهده وب‌سایت زنده</span>
+              <AppButtonArrow direction="external" />
+            </button>
+
+            <span v-if="project.externalUrlPending" class="detail-pending-note">
+              نسخه زنده هنوز روی سرور مستقر نشده است؛ این دکمه پس از انتشار فعال می‌شود.
+            </span>
 
             <a
               v-if="project.telegramUrl"
@@ -215,6 +229,10 @@ const categoryLabel = computed(() => {
   return catMap[project.value.category]
 })
 
+const statusLabel = computed(() =>
+  project.value?.externalUrlPending ? 'تکمیل‌شده، در انتظار انتشار' : 'تأییدشده و فعال'
+)
+
 interface ContentBlock {
   isHeading: boolean
   text: string
@@ -335,6 +353,7 @@ const formattedParagraphs = computed(() => {
 
 .detail-showcase-image {
   width: 100%;
+  height: auto;
   max-height: 480px;
   object-fit: cover;
   object-position: top center;
@@ -416,6 +435,13 @@ const formattedParagraphs = computed(() => {
   margin-bottom: var(--space-10);
   padding-bottom: var(--space-8);
   border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.detail-pending-note {
+  flex-basis: 100%;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-ink-muted);
 }
 
 .section-subheading {

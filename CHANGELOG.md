@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.13.0] - 2026-12-07
+
+### Added
+- **Pizza Pablo Ordering Platform Showcase (`src/data/projects.ts`, `pizza-pablo`):**
+  - Added the Pizza Pablo restaurant website and online ordering system to the portfolio as `prj-05`.
+  - Converted the four supplied screenshots to WebP (`pic/webp/pablo_home.webp`, `pic/webp/pablo_menu_carousel.webp`, `pic/webp/pablo_menu.webp`, `pic/webp/pablo_luckywheel.webp`) per the WebP-only asset policy.
+  - Configured `pablo_home.webp` as the featured showcase image and the remaining three as gallery images.
+  - Added a Persian case study covering the Nuxt 4 storefront + backoffice split, OTP/JWT and session authentication, Zarinpal v4 idempotent payments, the computed menu conveyor and lucky-wheel motion, and the operations panel.
+  - Added `externalUrlPending` to `ProjectItem` so a finished but undeployed project renders the live-site button disabled, with an explanatory note, instead of hiding it or faking a link.
+  - Added a route-level test in `tests/project-detail.spec.ts` covering the new showcase, its three gallery images, the disabled action button, and the pending-publication status badge.
+
+### Changed
+- **Project detail status badge (`ProjectDetailView.vue`):** the hardcoded «تأییدشده و فعال» badge now reads «تکمیل‌شده، در انتظار انتشار» for projects flagged `externalUrlPending`, so the page no longer claims an unpublished project is live.
+
+---
+
 ## [2.12.0] - 2026-11-05
 
 ### Added
