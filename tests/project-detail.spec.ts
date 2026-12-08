@@ -58,6 +58,26 @@ describe('Project Detail Page Routing & Graceful Degradation', () => {
     expect(wrapper.find('.detail-actions').text()).toContain('مشاهده وب‌سایت زنده')
   })
 
+  it('renders Pizza Pablo showcase with a disabled live-site button', async () => {
+    const router = createTestRouter('/projects/pizza-pablo')
+    await router.isReady()
+
+    const wrapper = mount(ProjectDetailView, {
+      global: {
+        plugins: [router],
+      },
+    })
+
+    expect(wrapper.find('.detail-title').text()).toContain('وب‌سایت و سامانه سفارش آنلاین پیتزا پابلو')
+    expect(wrapper.text()).toContain('Nuxt 4')
+    expect(wrapper.find('.detail-showcase-frame').exists()).toBe(true)
+    expect(wrapper.findAll('.gallery-item-frame').length).toBe(3)
+    expect(wrapper.find('.detail-actions a').exists()).toBe(false)
+    expect(wrapper.find('.detail-actions button').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('.detail-pending-note').text()).toContain('هنوز روی سرور مستقر نشده')
+    expect(wrapper.find('.badge-status').text()).toContain('در انتظار انتشار')
+  })
+
   it('renders friendly not-found banner for non-existent project slug', async () => {
     const router = createTestRouter('/projects/non-existent-slug')
     await router.isReady()
